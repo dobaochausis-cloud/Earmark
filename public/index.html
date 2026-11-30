@@ -524,6 +524,8 @@
     font-family:var(--font-display); font-size:14.5px; color:var(--ink); line-height:var(--lh-read);
     max-height:var(--strip-h, 240px); overflow-y:auto; padding-right:4px; position:relative;
   }
+  /* once you drag the reading box, it follows your drag even when the page is short */
+  .listen-strip.strip-sized .snippet{ height:var(--strip-h); }
   .word{border-radius:3px; transition:background .1s ease, color .1s ease;}
   .word-active{
     background:var(--accent); color:#fff;
@@ -1142,7 +1144,8 @@
   .pet-opt.right{ background:#D7F0E0; color:#1F6B42; } .pet-opt.wrong{ background:#F6D9D5; color:#8E2F26; }
   .pet-egg-wobble{ transform-origin:150px 280px; animation:petWobble 2.6s ease-in-out infinite; }
   /* the pet in the corner of the Ask tab */
-  #panelAsk{ position:relative; }
+  #panelAsk{ position:relative; overflow:hidden; }
+  #panelAsk > .composer, #panelAsk > #askResize{ flex-shrink:0; }
   #panelAsk.has-pet .chat{ padding-bottom:144px; }
   .pet-corner{ position:absolute; right:18px; bottom:76px; width:25%; min-width:220px; max-width:360px; height:132px; pointer-events:none; z-index:1; }
   .pet-corner-name{ position:absolute; right:0; top:0; font:700 12px var(--font-body); color:var(--ink-soft); background:var(--paper-raised); border-radius:999px; padding:3px 10px; box-shadow:var(--shadow); }
@@ -7270,9 +7273,9 @@
     let face = "";
     if (sleep) face += `<path d="M${ex1 - 6} ${ey} q6 5 12 0 M${ex2 - 6} ${ey} q6 5 12 0" fill="none" stroke="${BOL}" stroke-width="3.4" stroke-linecap="round"/>`;
     else if (mood === "play" || mood === "eat") face += `<path d="M${ex1 - 6} ${ey + 2} q6 -7 12 0 M${ex2 - 6} ${ey + 2} q6 -7 12 0" fill="none" stroke="${BOL}" stroke-width="3.4" stroke-linecap="round"/>`;
-    else if (mood === "sad") face += `<ellipse cx="${ex1}" cy="${ey + 1}" rx="4" ry="4.6" fill="#2A1F1C"/><ellipse cx="${ex2}" cy="${ey + 1}" rx="4" ry="4.6" fill="#2A1F1C"/><circle cx="${ex1 + 1.2}" cy="${ey - 1}" r="1.5" fill="#fff"/><circle cx="${ex2 + 1.2}" cy="${ey - 1}" r="1.5" fill="#fff"/>`
-      + `<path d="M${ex1 - 7} ${ey - 8} l10 -4 M${ex2 + 7} ${ey - 8} l-10 -4" stroke="${BOL}" stroke-width="2.6" stroke-linecap="round"/>`
-      + `<path d="M${ex2 + 2} ${ey + 6} q-3 5 0 8 q3 -3 0 -8 z" fill="#8FD0F5" stroke="${BOL}" stroke-width="1.4"/>`;
+    else if (mood === "sad") face += [ex1, ex2].map(x => `<circle cx="${x}" cy="${ey + 1}" r="7.2" fill="#2A1F1C"/><circle cx="${x + 2.4}" cy="${ey - 1.6}" r="2.8" fill="#fff"/><circle cx="${x - 2.6}" cy="${ey + 3.4}" r="1.4" fill="#fff"/><path d="M${x - 5} ${ey + 5.5} q5 3 10 0" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>`).join("")
+      + `<path d="M${ex1 - 8} ${ey - 10} l10 -4 M${ex2 + 8} ${ey - 10} l-10 -4" stroke="${BOL}" stroke-width="2.6" stroke-linecap="round"/>`
+      + `<path d="M${ex2 + 4} ${ey + 8} q-3 5 0 8 q3 -3 0 -8 z" fill="#8FD0F5" stroke="${BOL}" stroke-width="1.4"/>`;
     else face += `<ellipse cx="${ex1}" cy="${ey}" rx="4" ry="5" fill="#2A1F1C"/><ellipse cx="${ex2}" cy="${ey}" rx="4" ry="5" fill="#2A1F1C"/><circle cx="${ex1 + 1.2}" cy="${ey - 1.8}" r="1.5" fill="#fff"/><circle cx="${ex2 + 1.2}" cy="${ey - 1.8}" r="1.5" fill="#fff"/>`;
     if (mood === "hungry") face += `<path d="M${ex1 - 8} ${ey - 12} l10 3 M${ex2 + 8} ${ey - 12} l-10 3" stroke="${BOL}" stroke-width="3" stroke-linecap="round"/>`;
     face += `<ellipse cx="${ex1 - 9}" cy="${ey + 11}" rx="6.5" ry="4" fill="#FFA9B6" opacity=".55"/><ellipse cx="${ex2 + 9}" cy="${ey + 11}" rx="6.5" ry="4" fill="#FFA9B6" opacity=".55"/>`;
@@ -11977,9 +11980,12 @@
   document.documentElement.style.setProperty("--strip-h", stripH + "px");
   makeResizer($("stripResize"), {
     min: 60, reset: 180,
-    max: () => Math.max(120, window.innerHeight * 0.7),
+    // can be pulled all the way down (pushing the ask box out of view), but its drag handle stays on screen
+    max: () => { const st = document.querySelector("#panelAsk .listen-strip"), sn = st.querySelector(".snippet");
+      const zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--text-zoom")) || 1;
+      return Math.max(120, sn.getBoundingClientRect().height / zoom + ($("panelAsk").getBoundingClientRect().bottom - st.getBoundingClientRect().bottom) / zoom - 6); },
     get: () => stripH,
-    set: (h) => { stripH = h; document.documentElement.style.setProperty("--strip-h", h + "px"); },
+    set: (h) => { stripH = h; document.documentElement.style.setProperty("--strip-h", h + "px"); document.querySelector("#panelAsk .listen-strip").classList.add("strip-sized"); },
     save: () => safeStorage("set", "earmark_strip_h", String(stripH))
   });
 
