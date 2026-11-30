@@ -1152,11 +1152,6 @@
   .pet-drag-ball svg{ width:100%; height:100%; display:block; }
   .pet-drag-ball.drop{ transition:left .2s ease-out, bottom .38s cubic-bezier(.5,0,1,1); }
   .pet-face{ display:block; width:100%; height:100%; transform-origin:50% 100%; }
-  .pet-corner{ transition:opacity .25s, transform .25s; }
-  .pet-corner.pet-small{ transform:scale(.72); transform-origin:100% 100%; }
-  .pet-corner.pet-small .pet-corner-name{ display:none; }
-  .pet-corner.pet-away{ opacity:0; transform:translateY(30px); pointer-events:none; }
-  .pet-corner.pet-away .pet-mover{ pointer-events:none; }
   .pet-swish .pet-mover{ animation:petSwish .28s ease-in-out infinite; }
   @keyframes petSwish{ 0%,100%{ transform:rotate(-6deg); } 50%{ transform:rotate(6deg); } }
   .pet-face.flip{ transform:scaleX(-1); }
@@ -7588,15 +7583,20 @@
       clearTimeout(petC.autoTimer); clearInterval(petC.zzzTimer); cancelAnimationFrame(petC.raf);
     }
   }
-  // The pet stands on top of the ask box. When the box gets taller or shorter, the pet rides
-  // along (with a worried "whoa!" face). If the chat gets too short to read with the pet in
-  // the way (a big reading passage), it tucks itself away until there's room again.
+  // The pet stands on top of the ask box. When the box moves (it gets taller, or the reading
+  // passage is pulled down and pushes it), the pet rides along with a worried "whoa!" face,
+  // and it never sits on top of the reading text.
   function petCornerPlace(){
     if (!petC.shown) return;
     const box = $("petCorner"), comp = document.querySelector("#panelAsk .composer"), rs = $("askResize"), chat = $("chat");
-    // stand right on the top edge of the ask box (its resize handle), wherever that is on screen
-    const top = (rs || comp) ? (rs || comp).getBoundingClientRect().top : $("panelAsk").getBoundingClientRect().bottom - 64;
-    const base = Math.round($("panelAsk").getBoundingClientRect().bottom - top + 2);
+    // stand right on the top edge of the ask box (its resize handle), wherever that is on screen…
+    const panelBottom = $("panelAsk").getBoundingClientRect().bottom;
+    let stand = (rs || comp) ? (rs || comp).getBoundingClientRect().top : panelBottom - 64;
+    // …but never on top of the reading text: if the reading box is pulled down that far,
+    // the pet gets pushed down below it (even off the bottom of the screen)
+    const strip = document.querySelector("#panelAsk .listen-strip");
+    if (strip) stand = Math.max(stand, strip.getBoundingClientRect().bottom + box.offsetHeight + 4);
+    const base = Math.round(panelBottom - stand + 2);
     if (petC.base != null && Math.abs(base - petC.base) > 1) {
       petC.swish = true; box.classList.add("pet-swish"); petCornerDraw();
       clearTimeout(petC.swishTimer);
@@ -7604,9 +7604,6 @@
     }
     petC.base = base;
     box.style.bottom = base + "px";
-    const room = chat ? chat.clientHeight : 999;
-    box.classList.toggle("pet-small", room < 300);   // squeezed: smaller, no name tag
-    box.classList.toggle("pet-away", room < 150);    // hardly any room: tuck away until there is
   }
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(() => petCornerPlace());
