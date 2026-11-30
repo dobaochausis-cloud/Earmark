@@ -1151,7 +1151,7 @@
   .pet-drag-ball svg{ width:100%; height:100%; display:block; }
   .pet-drag-ball.drop{ transition:left .2s ease-out, bottom .38s cubic-bezier(.5,0,1,1); }
   .pet-face{ display:block; width:100%; height:100%; transform-origin:50% 100%; }
-  .pet-corner{ transition:bottom 1.6s cubic-bezier(.45,0,.75,1); }
+  .pet-corner.pet-slide{ transition:bottom 1.6s cubic-bezier(.45,0,.75,1); }
   .pet-corner .pet-corner-name{ transition:opacity .2s; }
   .pet-corner.pet-moving .pet-corner-name{ opacity:0; }
   @media (prefers-reduced-motion: reduce){ .pet-corner{ transition:none; } }
@@ -7270,7 +7270,7 @@
     let face = "";
     if (sleep) face += `<path d="M${ex1 - 6} ${ey} q6 5 12 0 M${ex2 - 6} ${ey} q6 5 12 0" fill="none" stroke="${BOL}" stroke-width="3.4" stroke-linecap="round"/>`;
     else if (mood === "play" || mood === "eat") face += `<path d="M${ex1 - 6} ${ey + 2} q6 -7 12 0 M${ex2 - 6} ${ey + 2} q6 -7 12 0" fill="none" stroke="${BOL}" stroke-width="3.4" stroke-linecap="round"/>`;
-    else if (mood === "ohno") face += `<circle cx="${ex1}" cy="${ey}" r="6.5" fill="#fff" stroke="${BOL}" stroke-width="2.6"/><circle cx="${ex2}" cy="${ey}" r="6.5" fill="#fff" stroke="${BOL}" stroke-width="2.6"/><circle cx="${ex1}" cy="${ey + .5}" r="2" fill="#2A1F1C"/><circle cx="${ex2}" cy="${ey + .5}" r="2" fill="#2A1F1C"/>`;
+    else if (mood === "ohno") face += `<circle cx="${ex1}" cy="${ey}" r="6.5" fill="#fff" stroke="${BOL}" stroke-width="2.6"/><circle cx="${ex2}" cy="${ey}" r="6.5" fill="#fff" stroke="${BOL}" stroke-width="2.6"/>`;
     else face += `<ellipse cx="${ex1}" cy="${ey}" rx="4" ry="5" fill="#2A1F1C"/><ellipse cx="${ex2}" cy="${ey}" rx="4" ry="5" fill="#2A1F1C"/><circle cx="${ex1 + 1.2}" cy="${ey - 1.8}" r="1.5" fill="#fff"/><circle cx="${ex2 + 1.2}" cy="${ey - 1.8}" r="1.5" fill="#fff"/>`;
     if (mood === "hungry") face += `<path d="M${ex1 - 8} ${ey - 12} l10 3 M${ex2 + 8} ${ey - 12} l-10 3" stroke="${BOL}" stroke-width="3" stroke-linecap="round"/>`;
     face += `<ellipse cx="${ex1 - 9}" cy="${ey + 11}" rx="6.5" ry="4" fill="#FFA9B6" opacity=".55"/><ellipse cx="${ex2 + 9}" cy="${ey + 11}" rx="6.5" ry="4" fill="#FFA9B6" opacity=".55"/>`;
@@ -7599,7 +7599,11 @@
     // the pet gets pushed down below it (even off the bottom of the screen)
     const strip = document.querySelector("#panelAsk .listen-strip");
     if (strip) stand = Math.max(stand, strip.getBoundingClientRect().bottom + box.offsetHeight + 4);
-    if ($("panelAsk").classList.contains("strip-full")) stand = panelBottom + box.offsetHeight + 30;   // the ask box is gone: slide away with it
+    const full = $("panelAsk").classList.contains("strip-full");
+    if (full) stand = panelBottom + box.offsetHeight + 30;   // the ask box is gone: slide away with it
+    // follow the bar exactly; only glide when the bar vanishes or comes back all at once
+    if (full !== !!petC.wasFull) { box.classList.add("pet-slide"); clearTimeout(petC.slideTimer); petC.slideTimer = setTimeout(() => box.classList.remove("pet-slide"), 1700); }
+    petC.wasFull = full;
     const base = Math.round(panelBottom - stand + 2);
     if (petC.base != null && Math.abs(base - petC.base) > 1) {
       if (!petC.swish) { petC.swish = true; box.classList.add("pet-moving"); petCornerDraw(); }
