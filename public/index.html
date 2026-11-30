@@ -1149,7 +1149,10 @@
   #panelAsk.has-pet .chat{ padding-bottom:144px; }
   .pet-corner{ position:absolute; right:18px; bottom:76px; width:25%; min-width:220px; max-width:360px; height:132px; pointer-events:none; z-index:1; }
   .pet-corner-name{ position:absolute; right:0; top:0; font:700 12px var(--font-body); color:var(--ink-soft); background:var(--paper-raised); border-radius:999px; padding:3px 10px; box-shadow:var(--shadow); }
-  .pet-mover{ position:absolute; bottom:0; left:0; width:124px; height:112px; padding:0; border:none; background:none; cursor:grab; pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; }
+  @keyframes petWalk{ from{ transform:translate3d(0,0,0); } to{ transform:translate3d(var(--walk),0,0); } }
+  @keyframes petWalkFlip{ 0%{ transform:scaleX(1); } 50%{ transform:scaleX(-1); } 100%{ transform:scaleX(-1); } }
+  .pet-corner.pet-paused .pet-mover, .pet-corner.pet-paused .pet-face{ animation-play-state:paused !important; }
+  .pet-mover{ position:absolute; bottom:0; left:0; will-change:transform; width:124px; height:112px; padding:0; border:none; background:none; cursor:grab; pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; }
   .pet-drag-ball{ position:absolute; width:30px; height:30px; pointer-events:none; z-index:3; filter:drop-shadow(0 3px 2px rgba(0,0,0,.18)); }
   .pet-drag-ball svg{ width:100%; height:100%; display:block; }
   .pet-drag-ball.drop{ transition:left .2s ease-out, bottom .38s cubic-bezier(.5,0,1,1); }
@@ -7521,6 +7524,36 @@
   // Daytime it walks and plays; at night (9 PM – 7 AM on this device's clock) it sleeps.
   function petIsNight(){ const h = new Date().getHours(); return h >= 21 || h < 7; }
   var petReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Move the pet with a GPU transform (no page re-layout each frame, which made slower devices lag).
+  function petMoveTo(x){ $("petMover").style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; }
+  // Walking back and forth is a CSS animation, run by the graphics chip, so it costs the page almost nothing.
+  var PET_SPEED = 0.03;   // px per ms
+  function petSyncX(){   // where is it right now, and which way is it facing?
+    if (!petC.walkAnim) return;
+    const m = new DOMMatrixReadOnly(getComputedStyle($("petMover")).transform), f = new DOMMatrixReadOnly(getComputedStyle($("petFace")).transform);
+    petC.x = m.m41; petC.dir = f.a < 0 ? -1 : 1;
+  }
+  function petWalkStop(){
+    if (!petC.walkAnim) return;
+    petSyncX(); petC.walkAnim = false;
+    $("petMover").style.animation = ""; $("petFace").style.animation = "";
+    petMoveTo(petC.x); $("petFace").classList.toggle("flip", petC.dir < 0);
+  }
+  function petWalkStart(){
+    const mv = $("petMover"), fc = $("petFace"), max = petMeasure();
+    petC.x = Math.max(0, Math.min(max, petC.x));
+    if (max < 4 || petReduced) { petMoveTo(petC.x); return; }
+    const D = max / PET_SPEED, phase = petC.dir > 0 ? petC.x / max * D : D + (max - petC.x) / max * D;
+    mv.style.setProperty("--walk", max + "px");
+    mv.style.transform = "";
+    mv.style.animation = `petWalk ${D.toFixed(0)}ms linear ${(-phase).toFixed(0)}ms infinite alternate`;
+    fc.classList.remove("flip");
+    fc.style.animation = `petWalkFlip ${(2 * D).toFixed(0)}ms step-end ${(-phase).toFixed(0)}ms infinite`;
+    petC.walkAnim = true; petC.walkMax = max;
+  }
+  // The script loop only runs while it trots over to a ball.
+  function petKick(){ if (petC.shown && !petC.raf && petC.doing === "fetch") { petC.last = 0; petC.raf = requestAnimationFrame(petCornerTick); } }
+  function petMeasure(){ petC.maxX = Math.max(0, $("petCorner").clientWidth - petCornerW()); return petC.maxX; }
   function petCornerW(){ return $("petMover").offsetWidth || 100; }
   function petCornerDraw(){
     const mood = petC.swish ? "sad" : petC.loving ? "play" : petC.doing === "sleep" ? "sleep" : petC.doing === "play" ? "play" : "walk";
@@ -7532,6 +7565,7 @@
     $("petToy").innerHTML = PET_TOYS[pet.animal] || "";
   }
   function petCornerSet(d){
+    petWalkStop();
     petC.doing = d;
     clearInterval(petC.zzzTimer);
     $("petCorner").querySelectorAll(".pet-zzz").forEach(z => z.remove());
@@ -7541,10 +7575,12 @@
     else toy.className = "pet-toy";
     toy.hidden = d === "walk";
     if (d === "sleep" && !petReduced) { petZzz(); petC.zzzTimer = setInterval(petZzz, 1000); }
-    $("petMover").style.left = petC.x + "px";
     petCornerDraw();
+    if (d === "walk") petWalkStart(); else petMoveTo(petC.x);
+    petKick();
   }
   function petZzz(){
+    petSyncX();
     const z = el("div", "pet-zzz"); z.textContent = Math.random() < .5 ? "z" : "Z";
     z.style.left = (petC.x + petCornerW() * 0.7) + "px"; z.style.bottom = ($("petMover").offsetHeight * 0.7) + "px";
     $("petCorner").appendChild(z); setTimeout(() => z.remove(), 3000);
@@ -7562,17 +7598,11 @@
   }
   function petCornerTick(ts){
     const dt = Math.min(50, ts - (petC.last || ts)); petC.last = ts;
-    if (petC.doing === "walk" && !petC.loving && !petReduced) {
-      const max = Math.max(0, $("petCorner").clientWidth - petCornerW());
-      petC.x += petC.dir * dt * 0.03;
-      if (petC.x > max) { petC.x = max; petC.dir = -1; $("petFace").classList.add("flip"); }
-      if (petC.x < 0) { petC.x = 0; petC.dir = 1; $("petFace").classList.remove("flip"); }
-      $("petMover").style.left = petC.x + "px";
-    } else if (petC.doing === "fetch") {   // trot over to the ball
+    if (petC.doing === "fetch") {   // trot over to the ball
       const d = petC.goX - petC.x, step = dt * 0.12;
-      if (Math.abs(d) <= step) petStartPlay(); else { petC.x += Math.sign(d) * step; $("petMover").style.left = petC.x + "px"; }
+      if (Math.abs(d) <= step) petStartPlay(); else { petC.x += Math.sign(d) * step; petMoveTo(petC.x); }
     }
-    petC.raf = requestAnimationFrame(petCornerTick);
+    petC.raf = petC.doing === "fetch" && petC.shown ? requestAnimationFrame(petCornerTick) : 0;
   }
   // Show the petC pet only on the Ask tab, once a pet has hatched and been named.
   function petCornerUpdate(){
@@ -7585,10 +7615,10 @@
       $("petCornerName").textContent = pet.name;
       $("petMover").setAttribute("aria-label", t("petCornerLabel", { name: pet.name }));
       petC.doing = ""; petC.last = 0; petCornerAuto();
-      cancelAnimationFrame(petC.raf); petC.raf = requestAnimationFrame(petCornerTick);
+      cancelAnimationFrame(petC.raf); petC.raf = 0; petKick();
     } else if (!show && petC.shown) {
       petC.shown = false;
-      clearTimeout(petC.autoTimer); clearInterval(petC.zzzTimer); cancelAnimationFrame(petC.raf);
+      clearTimeout(petC.autoTimer); clearInterval(petC.zzzTimer); cancelAnimationFrame(petC.raf); petC.raf = 0;
     }
   }
   // The pet stands on top of the ask box. When the box moves (it gets taller, or the reading
@@ -7617,6 +7647,8 @@
     }
     petC.base = base;
     box.style.bottom = base + "px";
+    petC.maxX = null;   // size may have changed: measure again
+    if (petC.walkAnim && Math.abs(petMeasure() - petC.walkMax) > 1) { petWalkStop(); petWalkStart(); }
     // once it has slid all the way out of view, hide it; show it again as soon as there is room
     clearTimeout(petC.goneTimer);
     if (base < -box.offsetHeight) petC.goneTimer = setTimeout(() => { box.style.visibility = "hidden"; }, 1700);
@@ -7634,15 +7666,16 @@
   function petLove(){
     petHearts(3);
     if (petC.doing === "fetch" || petC.doing === "play") return;   // already happy with its ball
-    petC.loving = true; petCornerDraw();
+    petC.loving = true; petCornerDraw(); $("petCorner").classList.add("pet-paused");
     clearTimeout(petC.loveTimer);
-    petC.loveTimer = setTimeout(() => { petC.loving = false; petCornerDraw(); }, 1500);
+    petC.loveTimer = setTimeout(() => { petC.loving = false; $("petCorner").classList.remove("pet-paused"); petCornerDraw(); }, 1500);
   }
   function petPlaceBall(b, cx, cy){
     const r = $("petCorner").getBoundingClientRect();
     b.style.left = (cx - r.left - 15) + "px"; b.style.bottom = (r.bottom - cy - 15) + "px";
   }
   function petDropBall(b){
+    petWalkStop();
     const w = $("petCorner").clientWidth, W = petCornerW();
     const bx = Math.max(0, Math.min(w - 30, parseFloat(b.style.left) || 0));
     b.classList.add("drop"); b.style.left = bx + "px"; b.style.bottom = "2px";
@@ -7655,12 +7688,12 @@
       petC.goX = Math.max(0, Math.min(w - W, right ? bx - W + 24 : bx + 4));
       petC.dir = petC.goX >= petC.x ? 1 : -1;
       const toy = $("petToy"); toy.className = "pet-toy"; toy.style.left = bx + "px"; toy.hidden = false;
-      petC.doing = "fetch"; petCornerDraw();
+      petC.doing = "fetch"; petCornerDraw(); petKick();
       if (petReduced) petStartPlay();
     }, petReduced ? 0 : 380);
   }
   function petStartPlay(){
-    petC.x = petC.goX; $("petMover").style.left = petC.x + "px";
+    petC.x = petC.goX; petMoveTo(petC.x);
     petC.dir = petC.ballX + 15 >= petC.x + petCornerW() / 2 ? 1 : -1;
     petCornerSet("play");
     clearTimeout(petC.autoTimer);
@@ -7676,7 +7709,7 @@
     if (!petPtr.drag && Math.hypot(e.clientX - petPtr.x0, e.clientY - petPtr.y0) > 10) {
       if (petC.doing === "fetch" || petC.doing === "play") { petPtr = null; return; }   // it already has its ball
       petPtr.drag = true;
-      clearTimeout(petC.autoTimer); clearTimeout(petC.loveTimer);
+      clearTimeout(petC.autoTimer); clearTimeout(petC.loveTimer); petWalkStop(); $("petCorner").classList.remove("pet-paused");
       petC.loving = true; petCornerDraw();   // so excited while you hold the ball
       const b = el("div", "pet-drag-ball"); b.innerHTML = PET_TOYS[pet.animal] || ""; $("petCorner").appendChild(b); petPtr.ball = b;
     }
@@ -7691,6 +7724,7 @@
   $("petMover").addEventListener("pointercancel", petPtrEnd);
   $("petMover").addEventListener("click", e => { if (e.detail === 0) petLove(); });   // Enter / Space on the keyboard
   function petHearts(n){
+    petSyncX();
     [-14, 4, 18].slice(0, n).forEach((dx, i) => setTimeout(() => {
       const h = el("div", "pet-heart"); h.innerHTML = PET_HEART; h.style.setProperty("--dx", dx + "px");
       h.style.left = (petC.x + petCornerW() * 0.5 - 10 + (i - 1) * 8) + "px"; h.style.bottom = ($("petMover").offsetHeight * 0.85) + "px";
