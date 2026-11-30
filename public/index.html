@@ -139,7 +139,7 @@
   /* Make the reading part fill the screen (the chat and ask box step aside). */
   #panelAsk.strip-full .chat, #panelAsk.strip-full .composer, #panelAsk.strip-full #askResize, #panelAsk.strip-full #stripResize{ display:none; }
   #panelAsk.strip-full .listen-strip{ flex:1; min-height:0; border-bottom:none; }
-  #panelAsk.strip-full .listen-strip .snippet{ max-height:none; flex:1; min-height:0; }
+  #panelAsk.strip-full .listen-strip .snippet{ max-height:none !important; height:auto !important; flex:1; min-height:0; }
   .ictrl.expand-btn[aria-pressed="true"]{ background:var(--listen); color:#fff; border-color:var(--listen); }
   /* The study buddy: a little book by the ask box. It opens when you tap the box. */
   .buddy{ position:relative; width:46px; height:46px; flex-shrink:0; align-self:flex-end; }
@@ -522,10 +522,10 @@
   .ictrl:disabled{opacity:.4; cursor:default;}
   .listen-strip .snippet{
     font-family:var(--font-display); font-size:14.5px; color:var(--ink); line-height:var(--lh-read);
-    max-height:var(--strip-h, 240px); overflow-y:auto; padding-right:4px; position:relative;
+    max-height:240px; overflow-y:auto; padding-right:4px; position:relative;
   }
-  /* once you drag the reading box, it follows your drag even when the page is short */
-  .listen-strip.strip-sized .snippet{ height:var(--strip-h); }
+  /* its height is set straight on the element while you drag it (a CSS variable here made
+     phones restyle the whole book on every step, which was the scroll lag) */
   .word{border-radius:3px; transition:background .1s ease, color .1s ease;}
   .word-active{
     background:var(--accent); color:#fff;
@@ -11985,18 +11985,21 @@
     let startY = 0, startH = 0, dragging = false;
     const zoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--text-zoom")) || 1;
     const clamp = (h) => Math.round(Math.max(opts.min, Math.min(opts.max(), h)));
+    let maxNow = 0, want = null, raf = 0;
+    const apply = () => { raf = 0; if (want != null) { opts.set(want); want = null; } };
     handle.addEventListener("pointerdown", (e) => {
-      dragging = true; startY = e.clientY; startH = opts.get();
+      dragging = true; startY = e.clientY; startH = opts.get(); maxNow = opts.max();
       handle.setPointerCapture(e.pointerId);
       handle.classList.add("dragging");
       e.preventDefault();
     });
     handle.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      const dy = (e.clientY - startY) / zoom();
-      opts.set(clamp(startH + (opts.invert ? -dy : dy)));
+      const dy = (e.clientY - startY) / zoom(), h = startH + (opts.invert ? -dy : dy);
+      want = Math.round(Math.max(opts.min, Math.min(maxNow, h)));
+      if (!raf) raf = requestAnimationFrame(apply);
     });
-    const end = () => { if (!dragging) return; dragging = false; handle.classList.remove("dragging"); opts.save(); };
+    const end = () => { if (!dragging) return; dragging = false; if (raf) { cancelAnimationFrame(raf); apply(); } handle.classList.remove("dragging"); opts.save(); };
     handle.addEventListener("pointerup", end);
     handle.addEventListener("pointercancel", end);
     handle.addEventListener("dblclick", () => { opts.set(opts.reset); opts.save(); });
@@ -12011,7 +12014,9 @@
 
   // Reading passage: dragging down shows more of the passage at once.
   let stripH = parseInt(safeStorage("get", "earmark_strip_h"), 10) || 180;
-  document.documentElement.style.setProperty("--strip-h", stripH + "px");
+  // sized straight on the reading box (not through a CSS variable, which made phones restyle every word of the book on each drag step)
+  const stripSnippet = () => $("stripSnippet");
+  stripSnippet().style.maxHeight = stripH + "px";
   makeResizer($("stripResize"), {
     min: 60, reset: 180,
     // can be pulled all the way down (pushing the ask box out of view), but its drag handle stays on screen
@@ -12019,7 +12024,7 @@
       const zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--text-zoom")) || 1;
       return Math.max(120, sn.getBoundingClientRect().height / zoom + ($("panelAsk").getBoundingClientRect().bottom - st.getBoundingClientRect().bottom) / zoom - 6); },
     get: () => stripH,
-    set: (h) => { stripH = h; document.documentElement.style.setProperty("--strip-h", h + "px"); document.querySelector("#panelAsk .listen-strip").classList.add("strip-sized"); },
+    set: (h) => { stripH = h; const sn = stripSnippet(); sn.style.maxHeight = sn.style.height = h + "px"; },
     save: () => safeStorage("set", "earmark_strip_h", String(stripH))
   });
 
