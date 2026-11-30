@@ -1144,7 +1144,6 @@
   /* the pet in the corner of the Ask tab */
   #panelAsk{ position:relative; }
   #panelAsk.has-pet .chat{ padding-bottom:144px; }
-  #panelAsk.strip-full .pet-corner{ display:none; }
   .pet-corner{ position:absolute; right:18px; bottom:76px; width:25%; min-width:220px; max-width:360px; height:132px; pointer-events:none; z-index:1; }
   .pet-corner-name{ position:absolute; right:0; top:0; font:700 12px var(--font-body); color:var(--ink-soft); background:var(--paper-raised); border-radius:999px; padding:3px 10px; box-shadow:var(--shadow); }
   .pet-mover{ position:absolute; bottom:0; left:0; width:124px; height:112px; padding:0; border:none; background:none; cursor:grab; pointer-events:auto; touch-action:none; user-select:none; -webkit-user-select:none; }
@@ -1152,8 +1151,10 @@
   .pet-drag-ball svg{ width:100%; height:100%; display:block; }
   .pet-drag-ball.drop{ transition:left .2s ease-out, bottom .38s cubic-bezier(.5,0,1,1); }
   .pet-face{ display:block; width:100%; height:100%; transform-origin:50% 100%; }
-  .pet-swish .pet-mover{ animation:petSwish .28s ease-in-out infinite; }
-  @keyframes petSwish{ 0%,100%{ transform:rotate(-6deg); } 50%{ transform:rotate(6deg); } }
+  .pet-corner{ transition:bottom 1.6s cubic-bezier(.45,0,.75,1); }
+  .pet-corner .pet-corner-name{ transition:opacity .2s; }
+  .pet-corner.pet-moving .pet-corner-name{ opacity:0; }
+  @media (prefers-reduced-motion: reduce){ .pet-corner{ transition:none; } }
   .pet-face.flip{ transform:scaleX(-1); }
   .pet-face svg{ width:100%; height:100%; display:block; overflow:visible; }
   .pet-toy{ position:absolute; bottom:2px; width:26px; height:26px; pointer-events:none; }
@@ -7269,6 +7270,7 @@
     let face = "";
     if (sleep) face += `<path d="M${ex1 - 6} ${ey} q6 5 12 0 M${ex2 - 6} ${ey} q6 5 12 0" fill="none" stroke="${BOL}" stroke-width="3.4" stroke-linecap="round"/>`;
     else if (mood === "play" || mood === "eat") face += `<path d="M${ex1 - 6} ${ey + 2} q6 -7 12 0 M${ex2 - 6} ${ey + 2} q6 -7 12 0" fill="none" stroke="${BOL}" stroke-width="3.4" stroke-linecap="round"/>`;
+    else if (mood === "ohno") face += `<circle cx="${ex1}" cy="${ey}" r="6.5" fill="#fff" stroke="${BOL}" stroke-width="2.6"/><circle cx="${ex2}" cy="${ey}" r="6.5" fill="#fff" stroke="${BOL}" stroke-width="2.6"/><circle cx="${ex1}" cy="${ey + .5}" r="2" fill="#2A1F1C"/><circle cx="${ex2}" cy="${ey + .5}" r="2" fill="#2A1F1C"/>`;
     else face += `<ellipse cx="${ex1}" cy="${ey}" rx="4" ry="5" fill="#2A1F1C"/><ellipse cx="${ex2}" cy="${ey}" rx="4" ry="5" fill="#2A1F1C"/><circle cx="${ex1 + 1.2}" cy="${ey - 1.8}" r="1.5" fill="#fff"/><circle cx="${ex2 + 1.2}" cy="${ey - 1.8}" r="1.5" fill="#fff"/>`;
     if (mood === "hungry") face += `<path d="M${ex1 - 8} ${ey - 12} l10 3 M${ex2 + 8} ${ey - 12} l-10 3" stroke="${BOL}" stroke-width="3" stroke-linecap="round"/>`;
     face += `<ellipse cx="${ex1 - 9}" cy="${ey + 11}" rx="6.5" ry="4" fill="#FFA9B6" opacity=".55"/><ellipse cx="${ex2 + 9}" cy="${ey + 11}" rx="6.5" ry="4" fill="#FFA9B6" opacity=".55"/>`;
@@ -7280,6 +7282,7 @@
     else if (mood === "play") face += `<path d="M${mx - 5} ${my - 1} q5 9 10 0 z" fill="#E8556B" stroke="${BOL}" stroke-width="2.2" stroke-linejoin="round"/>`;
     else if (mood === "eat") face += `<ellipse cx="${mx}" cy="${my + 2}" rx="4.5" ry="4" fill="#C2414E" stroke="${BOL}" stroke-width="2"/>`;
     else if (sleep) face += `<ellipse cx="${mx}" cy="${my}" rx="2.4" ry="2" fill="#C2414E"/>`;
+    else if (mood === "ohno") face += `<ellipse cx="${mx}" cy="${my + 1}" rx="3.6" ry="4.6" fill="#C2414E" stroke="${BOL}" stroke-width="2.2"/>`;
     else face += `<path d="M${mx - 5} ${my - 2} q2.5 3.5 5 0 q2.5 3.5 5 0" fill="none" stroke="${BOL}" stroke-width="2.4" stroke-linecap="round"/>`;
     // ---- outfits by age
     let acc = "";
@@ -7515,7 +7518,7 @@
   var petReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function petCornerW(){ return $("petMover").offsetWidth || 100; }
   function petCornerDraw(){
-    const mood = petC.swish ? "hungry" : petC.loving ? "play" : petC.doing === "sleep" ? "sleep" : petC.doing === "play" ? "play" : "walk";
+    const mood = petC.swish ? "ohno" : petC.loving ? "play" : petC.doing === "sleep" ? "sleep" : petC.doing === "play" ? "play" : "walk";
     const face = $("petFace");
     face.innerHTML = ballSVG(pet.animal, petStage(), mood);
     face.classList.toggle("flip", (petC.doing === "walk" || petC.doing === "fetch" || petC.doing === "play") && petC.dir < 0);
@@ -7596,15 +7599,21 @@
     // the pet gets pushed down below it (even off the bottom of the screen)
     const strip = document.querySelector("#panelAsk .listen-strip");
     if (strip) stand = Math.max(stand, strip.getBoundingClientRect().bottom + box.offsetHeight + 4);
+    if ($("panelAsk").classList.contains("strip-full")) stand = panelBottom + box.offsetHeight + 30;   // the ask box is gone: slide away with it
     const base = Math.round(panelBottom - stand + 2);
     if (petC.base != null && Math.abs(base - petC.base) > 1) {
-      petC.swish = true; box.classList.add("pet-swish"); petCornerDraw();
+      if (!petC.swish) { petC.swish = true; box.classList.add("pet-moving"); petCornerDraw(); }
       clearTimeout(petC.swishTimer);
-      petC.swishTimer = setTimeout(() => { petC.swish = false; box.classList.remove("pet-swish"); petCornerDraw(); }, 700);
+      petC.swishTimer = setTimeout(() => { petC.swish = false; box.classList.remove("pet-moving"); petCornerDraw(); }, 1900);
     }
     petC.base = base;
     box.style.bottom = base + "px";
+    // once it has slid all the way out of view, hide it; show it again as soon as there is room
+    clearTimeout(petC.goneTimer);
+    if (base < -box.offsetHeight) petC.goneTimer = setTimeout(() => { box.style.visibility = "hidden"; }, 1700);
+    else box.style.visibility = "";
   }
+  new MutationObserver(() => petCornerPlace()).observe($("panelAsk"), { attributes: true, attributeFilter: ["class"] });
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(() => petCornerPlace());
     [document.querySelector("#panelAsk .composer"), $("chat"), document.querySelector("#panelAsk .listen-strip"), $("panelAsk")].forEach(n => { if (n) ro.observe(n); });
