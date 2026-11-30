@@ -7270,7 +7270,9 @@
     let face = "";
     if (sleep) face += `<path d="M${ex1 - 6} ${ey} q6 5 12 0 M${ex2 - 6} ${ey} q6 5 12 0" fill="none" stroke="${BOL}" stroke-width="3.4" stroke-linecap="round"/>`;
     else if (mood === "play" || mood === "eat") face += `<path d="M${ex1 - 6} ${ey + 2} q6 -7 12 0 M${ex2 - 6} ${ey + 2} q6 -7 12 0" fill="none" stroke="${BOL}" stroke-width="3.4" stroke-linecap="round"/>`;
-    else if (mood === "ohno") face += `<circle cx="${ex1}" cy="${ey}" r="6.5" fill="#fff" stroke="${BOL}" stroke-width="2.6"/><circle cx="${ex2}" cy="${ey}" r="6.5" fill="#fff" stroke="${BOL}" stroke-width="2.6"/>`;
+    else if (mood === "sad") face += `<ellipse cx="${ex1}" cy="${ey + 1}" rx="4" ry="4.6" fill="#2A1F1C"/><ellipse cx="${ex2}" cy="${ey + 1}" rx="4" ry="4.6" fill="#2A1F1C"/><circle cx="${ex1 + 1.2}" cy="${ey - 1}" r="1.5" fill="#fff"/><circle cx="${ex2 + 1.2}" cy="${ey - 1}" r="1.5" fill="#fff"/>`
+      + `<path d="M${ex1 - 7} ${ey - 8} l10 -4 M${ex2 + 7} ${ey - 8} l-10 -4" stroke="${BOL}" stroke-width="2.6" stroke-linecap="round"/>`
+      + `<path d="M${ex2 + 2} ${ey + 6} q-3 5 0 8 q3 -3 0 -8 z" fill="#8FD0F5" stroke="${BOL}" stroke-width="1.4"/>`;
     else face += `<ellipse cx="${ex1}" cy="${ey}" rx="4" ry="5" fill="#2A1F1C"/><ellipse cx="${ex2}" cy="${ey}" rx="4" ry="5" fill="#2A1F1C"/><circle cx="${ex1 + 1.2}" cy="${ey - 1.8}" r="1.5" fill="#fff"/><circle cx="${ex2 + 1.2}" cy="${ey - 1.8}" r="1.5" fill="#fff"/>`;
     if (mood === "hungry") face += `<path d="M${ex1 - 8} ${ey - 12} l10 3 M${ex2 + 8} ${ey - 12} l-10 3" stroke="${BOL}" stroke-width="3" stroke-linecap="round"/>`;
     face += `<ellipse cx="${ex1 - 9}" cy="${ey + 11}" rx="6.5" ry="4" fill="#FFA9B6" opacity=".55"/><ellipse cx="${ex2 + 9}" cy="${ey + 11}" rx="6.5" ry="4" fill="#FFA9B6" opacity=".55"/>`;
@@ -7282,7 +7284,7 @@
     else if (mood === "play") face += `<path d="M${mx - 5} ${my - 1} q5 9 10 0 z" fill="#E8556B" stroke="${BOL}" stroke-width="2.2" stroke-linejoin="round"/>`;
     else if (mood === "eat") face += `<ellipse cx="${mx}" cy="${my + 2}" rx="4.5" ry="4" fill="#C2414E" stroke="${BOL}" stroke-width="2"/>`;
     else if (sleep) face += `<ellipse cx="${mx}" cy="${my}" rx="2.4" ry="2" fill="#C2414E"/>`;
-    else if (mood === "ohno") face += `<ellipse cx="${mx}" cy="${my + 1}" rx="3.6" ry="4.6" fill="#C2414E" stroke="${BOL}" stroke-width="2.2"/>`;
+    else if (mood === "sad") face += `<path d="M${mx - 5} ${my + 2} q5 -5 10 0" fill="none" stroke="${BOL}" stroke-width="2.4" stroke-linecap="round"/>`;
     else face += `<path d="M${mx - 5} ${my - 2} q2.5 3.5 5 0 q2.5 3.5 5 0" fill="none" stroke="${BOL}" stroke-width="2.4" stroke-linecap="round"/>`;
     // ---- outfits by age
     let acc = "";
@@ -7518,7 +7520,7 @@
   var petReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function petCornerW(){ return $("petMover").offsetWidth || 100; }
   function petCornerDraw(){
-    const mood = petC.swish ? "ohno" : petC.loving ? "play" : petC.doing === "sleep" ? "sleep" : petC.doing === "play" ? "play" : "walk";
+    const mood = petC.swish ? "sad" : petC.loving ? "play" : petC.doing === "sleep" ? "sleep" : petC.doing === "play" ? "play" : "walk";
     const face = $("petFace");
     face.innerHTML = ballSVG(pet.animal, petStage(), mood);
     face.classList.toggle("flip", (petC.doing === "walk" || petC.doing === "fetch" || petC.doing === "play") && petC.dir < 0);
