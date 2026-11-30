@@ -1152,6 +1152,13 @@
   .pet-drag-ball svg{ width:100%; height:100%; display:block; }
   .pet-drag-ball.drop{ transition:left .2s ease-out, bottom .38s cubic-bezier(.5,0,1,1); }
   .pet-face{ display:block; width:100%; height:100%; transform-origin:50% 100%; }
+  .pet-corner{ transition:opacity .25s, transform .25s; }
+  .pet-corner.pet-small{ transform:scale(.72); transform-origin:100% 100%; }
+  .pet-corner.pet-small .pet-corner-name{ display:none; }
+  .pet-corner.pet-away{ opacity:0; transform:translateY(30px); pointer-events:none; }
+  .pet-corner.pet-away .pet-mover{ pointer-events:none; }
+  .pet-swish .pet-mover{ animation:petSwish .28s ease-in-out infinite; }
+  @keyframes petSwish{ 0%,100%{ transform:rotate(-6deg); } 50%{ transform:rotate(6deg); } }
   .pet-face.flip{ transform:scaleX(-1); }
   .pet-face svg{ width:100%; height:100%; display:block; overflow:visible; }
   .pet-toy{ position:absolute; bottom:2px; width:26px; height:26px; pointer-events:none; }
@@ -7513,7 +7520,7 @@
   var petReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function petCornerW(){ return $("petMover").offsetWidth || 100; }
   function petCornerDraw(){
-    const mood = petC.loving ? "play" : petC.doing === "sleep" ? "sleep" : petC.doing === "play" ? "play" : "walk";
+    const mood = petC.swish ? "hungry" : petC.loving ? "play" : petC.doing === "sleep" ? "sleep" : petC.doing === "play" ? "play" : "walk";
     const face = $("petFace");
     face.innerHTML = ballSVG(pet.animal, petStage(), mood);
     face.classList.toggle("flip", (petC.doing === "walk" || petC.doing === "fetch" || petC.doing === "play") && petC.dir < 0);
@@ -7571,8 +7578,7 @@
     box.hidden = !show;
     if (show && !petC.shown) {
       petC.shown = true;
-      const comp = document.querySelector("#panelAsk .composer"), rs = $("askResize");
-      box.style.bottom = ((comp ? comp.offsetHeight : 64) + (rs ? rs.offsetHeight : 0) + 2) + "px";
+      petC.base = null; petCornerPlace();
       $("petCornerName").textContent = pet.name;
       $("petMover").setAttribute("aria-label", t("petCornerLabel", { name: pet.name }));
       petC.doing = ""; petC.last = 0; petCornerAuto();
@@ -7581,6 +7587,30 @@
       petC.shown = false;
       clearTimeout(petC.autoTimer); clearInterval(petC.zzzTimer); cancelAnimationFrame(petC.raf);
     }
+  }
+  // The pet stands on top of the ask box. When the box gets taller or shorter, the pet rides
+  // along (with a worried "whoa!" face). If the chat gets too short to read with the pet in
+  // the way (a big reading passage), it tucks itself away until there's room again.
+  function petCornerPlace(){
+    if (!petC.shown) return;
+    const box = $("petCorner"), comp = document.querySelector("#panelAsk .composer"), rs = $("askResize"), chat = $("chat");
+    // stand right on the top edge of the ask box (its resize handle), wherever that is on screen
+    const top = (rs || comp) ? (rs || comp).getBoundingClientRect().top : $("panelAsk").getBoundingClientRect().bottom - 64;
+    const base = Math.round($("panelAsk").getBoundingClientRect().bottom - top + 2);
+    if (petC.base != null && Math.abs(base - petC.base) > 1) {
+      petC.swish = true; box.classList.add("pet-swish"); petCornerDraw();
+      clearTimeout(petC.swishTimer);
+      petC.swishTimer = setTimeout(() => { petC.swish = false; box.classList.remove("pet-swish"); petCornerDraw(); }, 700);
+    }
+    petC.base = base;
+    box.style.bottom = base + "px";
+    const room = chat ? chat.clientHeight : 999;
+    box.classList.toggle("pet-small", room < 300);   // squeezed: smaller, no name tag
+    box.classList.toggle("pet-away", room < 150);    // hardly any room: tuck away until there is
+  }
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => petCornerPlace());
+    [document.querySelector("#panelAsk .composer"), $("chat"), document.querySelector("#panelAsk .listen-strip"), $("panelAsk")].forEach(n => { if (n) ro.observe(n); });
   }
   // Press on the pet and drag: you pull out its ball. Let go, and it runs to the ball and plays
   // for about 4–5 seconds, then goes back to walking (or to sleep at night).
