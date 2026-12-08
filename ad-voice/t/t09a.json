@@ -1,0 +1,35 @@
+{
+ "text": "Go to bed, after Chapter 4.",
+ "words": [
+  {
+   "w": "Go",
+   "start": 0.0,
+   "end": 0.36
+  },
+  {
+   "w": "to",
+   "start": 0.36,
+   "end": 0.46
+  },
+  {
+   "w": "bed,",
+   "start": 0.46,
+   "end": 0.9
+  },
+  {
+   "w": "after",
+   "start": 1.54,
+   "end": 2.32
+  },
+  {
+   "w": "Chapter",
+   "start": 2.32,
+   "end": 2.58
+  },
+  {
+   "w": "4.",
+   "start": 2.58,
+   "end": 2.98
+  }
+ ]
+}

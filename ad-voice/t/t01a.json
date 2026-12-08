@@ -1,0 +1,70 @@
+{
+ "text": "It's 2 47 a.m. I made the box bigger. He was asleep",
+ "words": [
+  {
+   "w": "It's",
+   "start": 0.0,
+   "end": 0.44
+  },
+  {
+   "w": "2",
+   "start": 0.44,
+   "end": 0.62
+  },
+  {
+   "w": "47",
+   "start": 0.62,
+   "end": 1.1
+  },
+  {
+   "w": "a",
+   "start": 1.1,
+   "end": 1.44
+  },
+  {
+   "w": ".m.",
+   "start": 1.44,
+   "end": 1.64
+  },
+  {
+   "w": "I",
+   "start": 1.9,
+   "end": 2.2
+  },
+  {
+   "w": "made",
+   "start": 2.2,
+   "end": 2.4
+  },
+  {
+   "w": "the",
+   "start": 2.4,
+   "end": 2.54
+  },
+  {
+   "w": "box",
+   "start": 2.54,
+   "end": 2.78
+  },
+  {
+   "w": "bigger.",
+   "start": 2.78,
+   "end": 3.12
+  },
+  {
+   "w": "He",
+   "start": 3.76,
+   "end": 3.98
+  },
+  {
+   "w": "was",
+   "start": 3.98,
+   "end": 4.12
+  },
+  {
+   "w": "asleep",
+   "start": 4.12,
+   "end": 4.4
+  }
+ ]
+}

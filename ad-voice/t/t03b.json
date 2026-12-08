@@ -1,0 +1,55 @@
+{
+ "text": "It reads the chapter to me, like a bedtime story.",
+ "words": [
+  {
+   "w": "It",
+   "start": 0.0,
+   "end": 0.36
+  },
+  {
+   "w": "reads",
+   "start": 0.36,
+   "end": 0.56
+  },
+  {
+   "w": "the",
+   "start": 0.56,
+   "end": 0.74
+  },
+  {
+   "w": "chapter",
+   "start": 0.74,
+   "end": 0.96
+  },
+  {
+   "w": "to",
+   "start": 0.96,
+   "end": 1.2
+  },
+  {
+   "w": "me,",
+   "start": 1.2,
+   "end": 1.56
+  },
+  {
+   "w": "like",
+   "start": 1.94,
+   "end": 2.04
+  },
+  {
+   "w": "a",
+   "start": 2.04,
+   "end": 2.16
+  },
+  {
+   "w": "bedtime",
+   "start": 2.16,
+   "end": 2.5
+  },
+  {
+   "w": "story.",
+   "start": 2.5,
+   "end": 2.84
+  }
+ ]
+}

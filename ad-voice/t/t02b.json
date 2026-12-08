@@ -1,0 +1,35 @@
+{
+ "text": "Finals Week, four chapters, zero. Read.",
+ "words": [
+  {
+   "w": "Finals",
+   "start": 0.0,
+   "end": 0.58
+  },
+  {
+   "w": "Week,",
+   "start": 0.58,
+   "end": 0.86
+  },
+  {
+   "w": "four",
+   "start": 1.74,
+   "end": 1.9
+  },
+  {
+   "w": "chapters,",
+   "start": 1.9,
+   "end": 2.42
+  },
+  {
+   "w": "zero.",
+   "start": 3.12,
+   "end": 3.48
+  },
+  {
+   "w": "Read.",
+   "start": 4.52,
+   "end": 4.78
+  }
+ ]
+}

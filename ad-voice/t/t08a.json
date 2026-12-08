@@ -1,0 +1,45 @@
+{
+ "text": "He got eight hours. I got chapter four.",
+ "words": [
+  {
+   "w": "He",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "w": "got",
+   "start": 0.32,
+   "end": 0.5
+  },
+  {
+   "w": "eight",
+   "start": 0.5,
+   "end": 0.7
+  },
+  {
+   "w": "hours.",
+   "start": 0.7,
+   "end": 1.1
+  },
+  {
+   "w": "I",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "w": "got",
+   "start": 1.84,
+   "end": 2.02
+  },
+  {
+   "w": "chapter",
+   "start": 2.02,
+   "end": 2.3
+  },
+  {
+   "w": "four.",
+   "start": 2.3,
+   "end": 2.66
+  }
+ ]
+}

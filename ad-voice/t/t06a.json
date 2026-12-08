@@ -1,0 +1,55 @@
+{
+ "text": "He finds the page, I find the will to live.",
+ "words": [
+  {
+   "w": "He",
+   "start": 0.0,
+   "end": 0.36
+  },
+  {
+   "w": "finds",
+   "start": 0.36,
+   "end": 0.64
+  },
+  {
+   "w": "the",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "w": "page,",
+   "start": 0.8,
+   "end": 1.12
+  },
+  {
+   "w": "I",
+   "start": 1.8,
+   "end": 1.98
+  },
+  {
+   "w": "find",
+   "start": 1.98,
+   "end": 2.24
+  },
+  {
+   "w": "the",
+   "start": 2.24,
+   "end": 2.42
+  },
+  {
+   "w": "will",
+   "start": 2.42,
+   "end": 2.58
+  },
+  {
+   "w": "to",
+   "start": 2.58,
+   "end": 2.82
+  },
+  {
+   "w": "live.",
+   "start": 2.82,
+   "end": 3.06
+  }
+ ]
+}

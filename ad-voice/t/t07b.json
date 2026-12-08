@@ -1,0 +1,40 @@
+{
+ "text": "Quiz equals snacks. I earned you breakfast.",
+ "words": [
+  {
+   "w": "Quiz",
+   "start": 0.0,
+   "end": 0.66
+  },
+  {
+   "w": "equals",
+   "start": 0.66,
+   "end": 0.94
+  },
+  {
+   "w": "snacks.",
+   "start": 0.94,
+   "end": 1.34
+  },
+  {
+   "w": "I",
+   "start": 2.06,
+   "end": 2.38
+  },
+  {
+   "w": "earned",
+   "start": 2.38,
+   "end": 2.56
+  },
+  {
+   "w": "you",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "w": "breakfast.",
+   "start": 2.72,
+   "end": 3.0
+  }
+ ]
+}

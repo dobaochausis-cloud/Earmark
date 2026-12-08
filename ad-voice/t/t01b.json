@@ -1,0 +1,65 @@
+{
+ "text": "It's 2.47 AM. I made the box bigger. He was asleep.",
+ "words": [
+  {
+   "w": "It's",
+   "start": 0.0,
+   "end": 0.44
+  },
+  {
+   "w": "2",
+   "start": 0.44,
+   "end": 0.6
+  },
+  {
+   "w": ".47",
+   "start": 0.6,
+   "end": 1.06
+  },
+  {
+   "w": "AM.",
+   "start": 1.06,
+   "end": 1.42
+  },
+  {
+   "w": "I",
+   "start": 2.04,
+   "end": 2.28
+  },
+  {
+   "w": "made",
+   "start": 2.28,
+   "end": 2.42
+  },
+  {
+   "w": "the",
+   "start": 2.42,
+   "end": 2.56
+  },
+  {
+   "w": "box",
+   "start": 2.56,
+   "end": 2.8
+  },
+  {
+   "w": "bigger.",
+   "start": 2.8,
+   "end": 3.1
+  },
+  {
+   "w": "He",
+   "start": 3.6,
+   "end": 3.7
+  },
+  {
+   "w": "was",
+   "start": 3.7,
+   "end": 3.82
+  },
+  {
+   "w": "asleep.",
+   "start": 3.82,
+   "end": 4.18
+  }
+ ]
+}

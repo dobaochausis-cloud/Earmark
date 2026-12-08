@@ -1,0 +1,25 @@
+{
+ "text": "Fine, fine. I'm sorry.",
+ "words": [
+  {
+   "w": "Fine,",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "w": "fine.",
+   "start": 0.76,
+   "end": 1.0
+  },
+  {
+   "w": "I'm",
+   "start": 1.54,
+   "end": 1.78
+  },
+  {
+   "w": "sorry.",
+   "start": 1.78,
+   "end": 2.16
+  }
+ ]
+}
