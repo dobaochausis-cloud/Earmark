@@ -1,0 +1,35 @@
+{
+ "text": "in your language and your language.",
+ "words": [
+  {
+   "w": "in",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "w": "your",
+   "start": 0.16,
+   "end": 0.36
+  },
+  {
+   "w": "language",
+   "start": 0.36,
+   "end": 0.76
+  },
+  {
+   "w": "and",
+   "start": 0.76,
+   "end": 1.16
+  },
+  {
+   "w": "your",
+   "start": 1.16,
+   "end": 1.52
+  },
+  {
+   "w": "language.",
+   "start": 1.52,
+   "end": 1.96
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "text": "Okay, that's actually fire.",
+ "words": [
+  {
+   "w": "Okay,",
+   "start": 0.0,
+   "end": 0.66
+  },
+  {
+   "w": "that's",
+   "start": 0.96,
+   "end": 1.3
+  },
+  {
+   "w": "actually",
+   "start": 1.3,
+   "end": 1.62
+  },
+  {
+   "w": "fire.",
+   "start": 1.62,
+   "end": 1.96
+  }
+ ]
+}

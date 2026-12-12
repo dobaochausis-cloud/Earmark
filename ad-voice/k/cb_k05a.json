@@ -1,0 +1,20 @@
+{
+ "text": "in your language",
+ "words": [
+  {
+   "w": "in",
+   "start": 0.0,
+   "end": 0.2
+  },
+  {
+   "w": "your",
+   "start": 0.2,
+   "end": 0.4
+  },
+  {
+   "w": "language",
+   "start": 0.4,
+   "end": 0.76
+  }
+ ]
+}

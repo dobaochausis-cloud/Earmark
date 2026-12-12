@@ -1,0 +1,20 @@
+{
+ "text": "Um, use this.",
+ "words": [
+  {
+   "w": "Um,",
+   "start": 0.0,
+   "end": 0.38
+  },
+  {
+   "w": "use",
+   "start": 0.58,
+   "end": 0.76
+  },
+  {
+   "w": "this.",
+   "start": 0.76,
+   "end": 1.22
+  }
+ ]
+}

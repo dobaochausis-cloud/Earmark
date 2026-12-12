@@ -1,0 +1,30 @@
+{
+ "text": "I'll read it to you.",
+ "words": [
+  {
+   "w": "I'll",
+   "start": 0.0,
+   "end": 0.26
+  },
+  {
+   "w": "read",
+   "start": 0.26,
+   "end": 0.36
+  },
+  {
+   "w": "it",
+   "start": 0.36,
+   "end": 0.5
+  },
+  {
+   "w": "to",
+   "start": 0.5,
+   "end": 0.64
+  },
+  {
+   "w": "you.",
+   "start": 0.64,
+   "end": 0.8
+  }
+ ]
+}
