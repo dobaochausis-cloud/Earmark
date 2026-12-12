@@ -1,0 +1,55 @@
+{
+ "text": "Toàn thi cuối kỷ, bốn trường chưa đọc chữ nào",
+ "words": [
+  {
+   "w": "Toàn",
+   "start": 0.0,
+   "end": 0.2
+  },
+  {
+   "w": "thi",
+   "start": 0.2,
+   "end": 0.32
+  },
+  {
+   "w": "cuối",
+   "start": 0.32,
+   "end": 0.56
+  },
+  {
+   "w": "kỷ,",
+   "start": 0.56,
+   "end": 0.76
+  },
+  {
+   "w": "bốn",
+   "start": 0.84,
+   "end": 0.98
+  },
+  {
+   "w": "trường",
+   "start": 0.98,
+   "end": 1.24
+  },
+  {
+   "w": "chưa",
+   "start": 1.24,
+   "end": 1.4
+  },
+  {
+   "w": "đọc",
+   "start": 1.4,
+   "end": 1.6
+  },
+  {
+   "w": "chữ",
+   "start": 1.6,
+   "end": 1.74
+  },
+  {
+   "w": "nào",
+   "start": 1.74,
+   "end": 1.96
+  }
+ ]
+}

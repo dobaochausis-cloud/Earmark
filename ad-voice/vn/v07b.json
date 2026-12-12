@@ -1,0 +1,35 @@
+{
+ "text": "Đinh ngủ đi sau trường bốn.",
+ "words": [
+  {
+   "w": "Đinh",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "w": "ngủ",
+   "start": 0.24,
+   "end": 0.44
+  },
+  {
+   "w": "đi",
+   "start": 0.44,
+   "end": 0.6
+  },
+  {
+   "w": "sau",
+   "start": 0.6,
+   "end": 0.88
+  },
+  {
+   "w": "trường",
+   "start": 0.88,
+   "end": 1.14
+  },
+  {
+   "w": "bốn.",
+   "start": 1.14,
+   "end": 1.36
+  }
+ ]
+}

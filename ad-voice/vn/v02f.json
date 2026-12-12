@@ -1,0 +1,55 @@
+{
+ "text": "Tồn thi cuối kỳ, bốn trương chưa đọc chữ nào.",
+ "words": [
+  {
+   "w": "Tồn",
+   "start": 0.0,
+   "end": 0.2
+  },
+  {
+   "w": "thi",
+   "start": 0.2,
+   "end": 0.34
+  },
+  {
+   "w": "cuối",
+   "start": 0.34,
+   "end": 0.58
+  },
+  {
+   "w": "kỳ,",
+   "start": 0.58,
+   "end": 0.8
+  },
+  {
+   "w": "bốn",
+   "start": 1.0,
+   "end": 1.18
+  },
+  {
+   "w": "trương",
+   "start": 1.18,
+   "end": 1.44
+  },
+  {
+   "w": "chưa",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "w": "đọc",
+   "start": 1.6,
+   "end": 1.8
+  },
+  {
+   "w": "chữ",
+   "start": 1.8,
+   "end": 1.92
+  },
+  {
+   "w": "nào.",
+   "start": 1.92,
+   "end": 2.1
+  }
+ ]
+}

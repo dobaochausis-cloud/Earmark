@@ -1,0 +1,70 @@
+{
+ "text": "áp đọc cả trường cho mình nghe như kể chuyện trước khi ngủ.",
+ "words": [
+  {
+   "w": "áp",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "w": "đọc",
+   "start": 0.24,
+   "end": 0.42
+  },
+  {
+   "w": "cả",
+   "start": 0.42,
+   "end": 0.52
+  },
+  {
+   "w": "trường",
+   "start": 0.52,
+   "end": 0.76
+  },
+  {
+   "w": "cho",
+   "start": 0.76,
+   "end": 0.88
+  },
+  {
+   "w": "mình",
+   "start": 0.88,
+   "end": 1.02
+  },
+  {
+   "w": "nghe",
+   "start": 1.02,
+   "end": 1.34
+  },
+  {
+   "w": "như",
+   "start": 1.34,
+   "end": 1.68
+  },
+  {
+   "w": "kể",
+   "start": 1.68,
+   "end": 1.88
+  },
+  {
+   "w": "chuyện",
+   "start": 1.88,
+   "end": 2.1
+  },
+  {
+   "w": "trước",
+   "start": 2.1,
+   "end": 2.22
+  },
+  {
+   "w": "khi",
+   "start": 2.22,
+   "end": 2.4
+  },
+  {
+   "w": "ngủ.",
+   "start": 2.4,
+   "end": 2.64
+  }
+ ]
+}
