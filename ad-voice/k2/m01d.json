@@ -1,0 +1,30 @@
+{
+ "text": "What does this even mean?!",
+ "words": [
+  {
+   "w": "What",
+   "start": 0.0,
+   "end": 0.28
+  },
+  {
+   "w": "does",
+   "start": 0.28,
+   "end": 0.54
+  },
+  {
+   "w": "this",
+   "start": 0.54,
+   "end": 0.78
+  },
+  {
+   "w": "even",
+   "start": 0.78,
+   "end": 1.34
+  },
+  {
+   "w": "mean?!",
+   "start": 1.34,
+   "end": 1.96
+  }
+ ]
+}

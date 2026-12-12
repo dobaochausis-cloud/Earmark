@@ -1,0 +1,30 @@
+{
+ "text": "And today we're going home!",
+ "words": [
+  {
+   "w": "And",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "w": "today",
+   "start": 0.16,
+   "end": 0.3
+  },
+  {
+   "w": "we're",
+   "start": 0.3,
+   "end": 0.5
+  },
+  {
+   "w": "going",
+   "start": 0.5,
+   "end": 0.68
+  },
+  {
+   "w": "home!",
+   "start": 0.68,
+   "end": 1.02
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "text": "Dragons laid it.",
+ "words": [
+  {
+   "w": "Dragons",
+   "start": 0.0,
+   "end": 0.44
+  },
+  {
+   "w": "laid",
+   "start": 0.44,
+   "end": 0.88
+  },
+  {
+   "w": "it.",
+   "start": 0.88,
+   "end": 1.02
+  }
+ ]
+}

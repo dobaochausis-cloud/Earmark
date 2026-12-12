@@ -1,0 +1,20 @@
+{
+ "text": "I'll read it.",
+ "words": [
+  {
+   "w": "I'll",
+   "start": 0.0,
+   "end": 0.3
+  },
+  {
+   "w": "read",
+   "start": 0.3,
+   "end": 0.5
+  },
+  {
+   "w": "it.",
+   "start": 0.5,
+   "end": 0.72
+  }
+ ]
+}

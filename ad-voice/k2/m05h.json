@@ -1,0 +1,25 @@
+{
+ "text": "and even go away.",
+ "words": [
+  {
+   "w": "and",
+   "start": 0.0,
+   "end": 0.14
+  },
+  {
+   "w": "even",
+   "start": 0.14,
+   "end": 0.38
+  },
+  {
+   "w": "go",
+   "start": 0.38,
+   "end": 0.58
+  },
+  {
+   "w": "away.",
+   "start": 0.58,
+   "end": 0.74
+  }
+ ]
+}

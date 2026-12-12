@@ -1,0 +1,40 @@
+{
+ "text": "So why are you not using this?",
+ "words": [
+  {
+   "w": "So",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "w": "why",
+   "start": 0.16,
+   "end": 0.38
+  },
+  {
+   "w": "are",
+   "start": 0.38,
+   "end": 0.5
+  },
+  {
+   "w": "you",
+   "start": 0.5,
+   "end": 0.62
+  },
+  {
+   "w": "not",
+   "start": 0.62,
+   "end": 0.9
+  },
+  {
+   "w": "using",
+   "start": 0.9,
+   "end": 1.22
+  },
+  {
+   "w": "this?",
+   "start": 1.22,
+   "end": 1.54
+  }
+ ]
+}

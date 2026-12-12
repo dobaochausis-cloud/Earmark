@@ -1,0 +1,15 @@
+{
+ "text": "Use this!",
+ "words": [
+  {
+   "w": "Use",
+   "start": 0.0,
+   "end": 0.5
+  },
+  {
+   "w": "this!",
+   "start": 0.5,
+   "end": 1.04
+  }
+ ]
+}

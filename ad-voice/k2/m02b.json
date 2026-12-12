@@ -1,0 +1,20 @@
+{
+ "text": "Ah, who's this?",
+ "words": [
+  {
+   "w": "Ah,",
+   "start": 0.0,
+   "end": 0.38
+  },
+  {
+   "w": "who's",
+   "start": 0.62,
+   "end": 0.92
+  },
+  {
+   "w": "this?",
+   "start": 0.92,
+   "end": 1.18
+  }
+ ]
+}

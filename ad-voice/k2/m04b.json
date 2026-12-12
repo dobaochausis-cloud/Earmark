@@ -1,0 +1,25 @@
+{
+ "text": "TRY, I hate it!",
+ "words": [
+  {
+   "w": "TRY,",
+   "start": 0.0,
+   "end": 0.26
+  },
+  {
+   "w": "I",
+   "start": 0.34,
+   "end": 0.48
+  },
+  {
+   "w": "hate",
+   "start": 0.48,
+   "end": 0.62
+  },
+  {
+   "w": "it!",
+   "start": 0.62,
+   "end": 0.84
+  }
+ ]
+}

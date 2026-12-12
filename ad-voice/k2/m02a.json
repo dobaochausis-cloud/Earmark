@@ -1,0 +1,15 @@
+{
+ "text": "This this",
+ "words": [
+  {
+   "w": "This",
+   "start": 0.0,
+   "end": 0.58
+  },
+  {
+   "w": "this",
+   "start": 0.58,
+   "end": 1.02
+  }
+ ]
+}

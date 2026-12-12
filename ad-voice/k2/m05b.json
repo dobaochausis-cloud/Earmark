@@ -1,0 +1,20 @@
+{
+ "text": "and EXPLAIN IT!",
+ "words": [
+  {
+   "w": "and",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "w": "EXPLAIN",
+   "start": 0.24,
+   "end": 1.44
+  },
+  {
+   "w": "IT!",
+   "start": 1.44,
+   "end": 1.64
+  }
+ ]
+}

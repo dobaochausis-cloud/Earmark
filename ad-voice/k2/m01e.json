@@ -1,0 +1,35 @@
+{
+ "text": "What does the thing gonna mean?",
+ "words": [
+  {
+   "w": "What",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "w": "does",
+   "start": 0.22,
+   "end": 0.38
+  },
+  {
+   "w": "the",
+   "start": 0.38,
+   "end": 0.48
+  },
+  {
+   "w": "thing",
+   "start": 0.48,
+   "end": 0.58
+  },
+  {
+   "w": "gonna",
+   "start": 0.58,
+   "end": 0.72
+  },
+  {
+   "w": "mean?",
+   "start": 0.72,
+   "end": 1.32
+  }
+ ]
+}
